@@ -178,7 +178,7 @@ uv run pytest
 - PyPI: https://pypi.org/project/npm-cli/
 - GitHub: https://github.com/dbachelder/npm-cli
 - Install: `uv tool install npm-cli` or `pip install npm-cli`
-- Current version: 0.1.0
+- Current version: 0.2.0
 
 **Installation for Development:**
 ```bash

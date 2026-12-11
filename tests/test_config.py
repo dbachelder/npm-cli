@@ -50,17 +50,14 @@ def test_invalid_url_rejected():
     assert "url" in errors[0]["type"]
 
 
-def test_extra_fields_rejected():
-    """Extra fields not in schema are rejected."""
-    with pytest.raises(ValidationError) as exc_info:
-        NPMSettings(
-            api_url="http://localhost:81",
-            extra_field="should_not_exist"
-        )
+def test_extra_fields_ignored():
+    """Extra fields not in schema are ignored, so unrelated .env vars don't break startup."""
+    settings = NPMSettings(
+        api_url="http://localhost:81",
+        extra_field="should_not_exist"
+    )
 
-    errors = exc_info.value.errors()
-    assert len(errors) == 1
-    assert "extra_forbidden" in errors[0]["type"]
+    assert not hasattr(settings, "extra_field")
 
 
 def test_api_url_validates_as_http_url():

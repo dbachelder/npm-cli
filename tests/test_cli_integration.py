@@ -11,7 +11,7 @@ def test_version_command():
 
     assert result.exit_code == 0, f"Expected exit code 0, got {result.exit_code}"
     assert "npm-cli" in result.output, "Expected 'npm-cli' in version output"
-    assert "0.1.0" in result.output, "Expected version '0.1.0' in output"
+    assert "0.2.0" in result.output, "Expected version '0.2.0' in output"
 
 
 def test_help_output():

@@ -12,7 +12,7 @@ app = typer.Typer(help="NPM CLI - Manage Nginx Proxy Manager via API")
 @app.command()
 def version() -> None:
     """Show version information."""
-    console.print("[bold cyan]npm-cli[/bold cyan] [green]0.1.0[/green]")
+    console.print("[bold cyan]npm-cli[/bold cyan] [green]0.2.0[/green]")
 
 
 # Register subcommands
